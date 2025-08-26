@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الرشيدي | شحن شدات، مجوهرات، اشتراكات ستارلينك وUSDT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0a1120;
+      --card: #0b1220;
+      --card-hover: #0e1729;
+      --accent: #ffb30f;
+      --accent-dark: #e6a10d;
+      --muted: #98a0b3;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-light: rgba(255, 255, 255, 0.05);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --maxw: 1200px;
+      --text: #e6eef6;
+      --shadow: 0 10px 30px rgba(2, 6, 23, 0.7);
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #071025 0%, #0a1528 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 0;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--glass);
+    }
+
+    .logo {
+      background: linear-gradient(135deg, var(--accent), #ff6b6b);
+      padding: 16px;
+      border-radius: var(--radius);
+      font-weight: 800;
+      color: #08212a;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      min-width: 60px;
+      min-height: 60px;
+    }
+
+    .header-content {
+      flex: 1;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(to right, var(--accent), var(--text));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    p.lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Main area */
+    .main {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass);
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--glass);
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+      transition: var(--transition);
+      border: 1px solid var(--glass);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), transparent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(2, 8, 23, 0.6);
+      background: var(--card-hover);
+      border-color: var(--glass-light);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card h3 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #08212a;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 179, 15, 0.2);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--glass);
+    }
+
+    .btn.ghost:hover {
+      background: var(--glass-light);
+      border-color: var(--glass-light);
+    }
+
+    .btn.small {
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border-radius: var(--radius);
+      padding: 20px;
+      height: fit-content;
+      position: sticky;
+      top: 28px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar h4 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .contact .tel {
+      background: var(--glass);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px;
+      background: var(--glass);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Modal */
+    .modal-back {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 600px;
+      background: linear-gradient(135deg, #071827, #0b1726);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 30px 60px rgba(2, 6, 23, 0.8);
+      border: 1px solid var(--glass);
+      animation: modalFadeIn 0.3s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--glass);
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .col {
+      flex: 1;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass);
+      background: rgba(7, 14, 26, 0.5);
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 179, 15, 0.2);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: 1fr;
+        padding-bottom: 30px;
+      }
+      
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 16px;
+      }
+      
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+      }
+      
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      
+      .row {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        padding: 14px;
+        font-size: 16px;
+      }
+      
+      h1 {
+        font-size: 20px;
+      }
+      
+      .modal {
+        padding: 18px;
+      }
+    }
+
+    /* Small helpers */
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--glass);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: var(--glass);
+      margin: 16px 0;
+      border-radius: 2px;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: var(--muted);
+      margin: 8px 0 0 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    /* Animation for cards */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    /* Loading animation */
+    .loader {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      border-top-color: var(--accent);
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">الرشيدي</div>
+      <div class="header-content">
+        <h1>الرشيدي | شحن شدات، مجوهرات، اشتراكات ستارلينك وUSDT</h1>
+        <p class="lead">سهل — سريع — تواصل مباشر عبر واتساب لإتمام الطلب</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="main">
+        <!-- PUBG -->
+        <section style="margin-bottom:28px">
+          <div class="section-title">
+            <h2><i class="fas fa-cube"></i> شدات PUBG Mobile</h2>
+            <div class="muted">اختر باقتك واضغط "شراء الآن" لاتمام الطلب عبر واتساب</div>
+          </div>
+
+          <div class="cards" id="pubg-cards">
+            <!-- cards generated by JS -->
+          </div>
+        </section>
+
+        <!-- Free Fire -->
+        <section style="margin-bottom:28px">
+          <div class="section-title">
+            <h2><i class="fas fa-gem"></i> مجوهرات Free Fire</h2>
+            <div class="muted">اختر الباقة واضغط "شراء الآن"</div>
+          </div>
+
+          <div class="cards" id="ff-cards">
+            <!-- cards by JS -->
+          </div>
+        </section>
+
+        <!-- Starlink -->
+        <section style="margin-bottom:28px">
+          <div class="section-title">
+            <h2><i class="fas fa-satellite"></i> اشتراكات ستارلينك</h2>
+            <div class="muted">اشتراكات منفصلة — اضغط "اشتراك الآن" وأرسل تفاصيلك</div>
+          </div>
+
+          <div class="cards" id="starlink-cards">
+            <!-- generated by JS -->
+          </div>
+        </section>
+
+        <!-- USDT -->
+        <section style="margin-bottom:20px">
+          <div class="section-title">
+            <h2><i class="fas fa-coins"></i> شراء / بيع USDT (P2P)</h2>
+            <div class="muted">اختار العملية وافتح محادثة جاهزة عبر واتساب</div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn" onclick="openP2P('buy')"><i class="fas fa-shopping-cart"></i> شراء USDT</button>
+            <button class="btn ghost" onclick="openP2P('sell')"><i class="fas fa-dollar-sign"></i> بيع USDT</button>
+          </div>
+        </section>
+
+        <footer>
+          <div class="muted">رقم الحساب (بنكك): <strong>3384137</strong> — اسم الحساب: <strong>عبدالله أحمد عبدالله</strong></div>
+        </footer>
+      </main>
+
+      <aside class="sidebar">
+        <h4><i class="fas fa-headset"></i> تواصل سريع</h4>
+        <div class="contact">
+          <div class="tel"><i class="fab fa-whatsapp"></i> واتساب: +249114842129</div>
+        </div>
+        <div class="note">بعد الضغط على أي زر، تفتح لك رسالة جاهزة في واتساب — أرفق إيصال الدفع يدوياً داخل المحادثة.</div>
+
+        <hr>
+
+        <h4><i class="fas fa-info-circle"></i> ملحوظات</h4>
+        <ul>
+          <li>جميع الأسعار بالـ "بنكك" أو بالعملات الواردة في التفاصيل.</li>
+          <li>العميل يضيف معرف اللعبة أو بيانات الاشتراك قبل الإرسال.</li>
+          <li>للطلبات الكبيرة تواصل معنا على نفس الرقم.</li>
+          <li>نضمن السرعة في التوصيل والدقة في المعاملة.</li>
+        </ul>
+        
+        <hr>
+        
+        <h4><i class="fas fa-clock"></i> أوقات العمل</h4>
+        <div class="muted">كل أيام الأسبوع من 9 صباحاً حتى 11 مساءً</div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- modal -->
+  <div class="modal-back" id="modalBack">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">تفاصيل الطلب</h3>
+          <div class="muted" id="modalSubtitle">املأ الحقول ثم اضغط إرسال عبر واتساب</div>
+        </div>
+        <button class="btn ghost small" onclick="closeModal()"><i class="fas fa-times"></i> إغلاق</button>
+      </div>
+
+      <div id="modalBody" style="margin-top:16px">
+        <!-- dynamic form -->
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn ghost" onclick="closeModal()"><i class="fas fa-times"></i> إلغاء</button>
+        <button class="btn" id="sendBtn"><i class="fab fa-whatsapp"></i> فتح واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== CONFIG ======
+    const PHONE_NUMBER = '+249114842129';
+    const BANK_ACCOUNT = '3384137';
+    const BANK_NAME = 'عبدالله أحمد عبدالله';
+
+    // ====== DATA ======
+    const pubgPackages = [
+      { id:'pubg-325', title:'325 شدة', qty:'325 شدة', priceText:'20,000 بنكك', priceVal:20000 },
+      { id:'pubg-660', title:'660 شدة', qty:'660 شدة', priceText:'40,000 بنكك', priceVal:40000 },
+      { id:'pubg-1800', title:'1800 شدة', qty:'1800 شدة', priceText:'100,000 بنكك', priceVal:100000 },
+      { id:'pubg-3850', title:'3850 شدة', qty:'3850 شدة', priceText:'200,000 بنكك', priceVal:200000 }
+    ];
+
+    const ffPackages = [
+      { id:'ff-110', title:'110 مجوهرة', qty:'110 مجوهرة', priceText:'5,500 بنكك', priceVal:5500 },
+      { id:'ff-231', title:'231 مجوهرة', qty:'231 مجوهرة', priceText:'11,000 بنكك', priceVal:11000 },
+      { id:'ff-583', title:'583 مجوهرة', qty:'583 مجوهرة', priceText:'22,000 بنكك', priceVal:22000 },
+      { id:'ff-1180', title:'1180 مجوهرة', qty:'1180 مجوهرة', priceText:'42,000 بنكك', priceVal:42000 },
+      { id:'ff-2420', title:'2420 مجوهرة', qty:'2420 مجوهرة', priceText:'85,000 بنكك', priceVal:85000 }
+    ];
+
+    const starlinkSubs = [
+      { id:'st-ru', name:'الرواندي', orig:'128,000 RWF', usd:'$112', egp:'418,000 جنيه' },
+      { id:'st-zm', name:'الزامبي', orig:'2,500 ZMW', usd:'$126', egp:'484,150 جنيه' },
+      { id:'st-ke', name:'الكيني', orig:'14,000 KES', usd:'$126', egp:'469,200 جنيه' },
+      { id:'st-mw', name:'الملاوي', orig:'170,000 MWK', usd:'$114', egp:'425,500 جنيه' },
+      { id:'st-eu', name:'الأوروبي', orig:'€89', usd:'$121', egp:'449,650 جنيه' },
+      { id:'st-ng', name:'النيجيري', orig:'49,000 NGN', usd:'$40',  egp:'144,900 جنيه' },
+      { id:'st-ss', name:'جنوب سوداني', orig:'$100', usd:'$127', egp:'430,100 جنيه' },
+      { id:'st-ye', name:'اليمني', orig:'$100', usd:'$127', egp:'430,100 جنيه' },
+      { id:'st-fr', name:'الفرنسي', orig:'€72', usd:'$108', egp:'368,000 جنيه' },
+      { id:'st-cy', name:'القبرصي', orig:'€72', usd:'$108', egp:'368,000 جنيه' }
+    ];
+
+    // ====== RENDER CARDS ======
+    function makeCardHtml(item, type){
+      return `
+        <div class="card" data-type="${type}" data-id="${item.id}" data-title="${item.title || item.name}" data-price="${item.priceText || item.usd || item.egp}">
+          <h3>${item.title || item.name}</h3>
+          <div class="price">${item.priceText || (item.usd + ' — ' + item.egp)}</div>
+          <div class="muted">${item.qty || item.orig || ''}</div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" onclick="openPurchase('${type}','${item.id}')"><i class="fas fa-shopping-cart"></i> شراء الآن</button>
+            <button class="btn ghost small" onclick="previewDetails('${type}','${item.id}')"><i class="fas fa-info"></i> تفاصيل</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const pubgRoot = document.getElementById('pubg-cards');
+    pubgRoot.innerHTML = pubgPackages.map(i=>makeCardHtml(i,'pubg')).join('');
+    const ffRoot = document.getElementById('ff-cards');
+    ffRoot.innerHTML = ffPackages.map(i=>makeCardHtml(i,'ff')).join('');
+    const stRoot = document.getElementById('starlink-cards');
+    stRoot.innerHTML = starlinkSubs.map(i=>makeCardHtml(i,'st')).join('');
+
+    // ====== MODAL LOGIC ======
+    const modalBack = document.getElementById('modalBack');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const sendBtn = document.getElementById('sendBtn');
+
+    let currentContext = null;
+
+    function openPurchase(type,id){
+      currentContext = { type, id };
+      const item = findItem(type,id);
+      modalTitle.textContent = (type === 'st') ? `اشتراك ستارلينك — ${item.name}` : `طلب شراء — ${item.title}`;
+      modalSubtitle.textContent = 'املأ البيانات المطلوبة ثم اضغط فتح واتساب';
+      
+      if(type === 'pubg' || type === 'ff'){
+        modalBody.innerHTML = `
+          <div>
+            <label>معرف اللعبة (ID)</label>
+            <input id="field_id" placeholder="مثال: 123456789" />
+          </div>
+          <div style="margin-top:16px">
+            <label>رقم العملية / رقم التحويل</label>
+            <input id="field_tx" placeholder="مثال: 987654321" />
+            <div class="note">أدخل اسم ملف الإيصال (مثال IMG_6160.png) وسيُطلب رفعه يدوياً داخل واتساب.</div>
+          </div>
+          <div style="margin-top:16px">
+            <label>اسم ملف الإيصال (اختياري)</label>
+            <input id="field_receipt" placeholder='مثال: "IMG_6160.png"' />
+          </div>
+        `;
+      } else if(type === 'st'){
+        modalBody.innerHTML = `
+          <div>
+            <label>معرف المستخدم على الموقع</label>
+            <input id="field_userid" placeholder="مثال: b1eb11ee51a74a9a8203" />
+          </div>
+          <div class="row" style="margin-top:16px">
+            <div class="col">
+              <label>البريد الإلكتروني</label>
+              <input id="field_email" placeholder="مثال: bankabdalla@gmail.com" />
+            </div>
+            <div class="col">
+              <label>كلمة المرور</label>
+              <input id="field_pass" placeholder="مثال: A@bdalla123" />
+            </div>
+          </div>
+          <div style="margin-top:16px">
+            <label>رقم العملية</label>
+            <input id="field_tx" placeholder="مثال: 3455" />
+          </div>
+          <div style="margin-top:16px">
+            <label>اسم ملف الإيصال (اختياري)</label>
+            <input id="field_receipt" placeholder='مثال: "IMG_6160.png"' />
+            <div class="note">الرجاء رفع صورة الإيصال يدوياً في رسالة واتساب بعد فتحها.</div>
+          </div>
+        `;
+      }
+      modalBack.style.display = 'flex';
+      sendBtn.onclick = ()=> sendWhatsApp(type,id);
+    }
+
+    function closeModal(){
+      modalBack.style.display = 'none';
+      modalBody.innerHTML = '';
+    }
+
+    function previewDetails(type,id){
+      const item = findItem(type,id);
+      alert((type==='st' ? 'اشتراك: ':'باقة: ') + (item.title || item.name) + '\nالسعر: ' + (item.priceText || (item.usd + ' — ' + item.egp)));
+    }
+
+    function findItem(type,id){
+      if(type==='pubg') return pubgPackages.find(x=>x.id===id);
+      if(type==='ff') return ffPackages.find(x=>x.id===id);
+      if(type==='st') return starlinkSubs.find(x=>x.id===id);
+      return null;
+    }
+
+    // P2P open
+    function openP2P(mode){
+      currentContext = { type:'p2p', mode };
+      modalTitle.textContent = (mode==='buy') ? 'طلب شراء USDT' : 'طلب بيع USDT';
+      modalSubtitle.textContent = 'املأ التفاصيل ثم افتح واتساب';
+      modalBody.innerHTML = `
+        <div>
+          <label>اسمك أو حسابك</label>
+          <input id="field_name" placeholder="مثال: عبدالله" />
+        </div>
+        <div class="row" style="margin-top:16px">
+          <div class="col">
+            <label>المبلغ (USDT)</label>
+            <input id="field_amount" placeholder="مثال: 50" />
+          </div>
+          <div class="col">
+            <label>السعر أو طريقة الدفع</label>
+            <input id="field_method" placeholder="مثال: بنكك / التحويل" />
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <label>رقم العملية (إن وجد)</label>
+          <input id="field_tx" placeholder="مثال: 44455" />
+        </div>
+      `;
+      modalBack.style.display = 'flex';
+      sendBtn.onclick = ()=> sendWhatsApp('p2p', mode);
+    }
+
+    // ====== MESSAGE BUILD & OPEN WHATSAPP ======
+    function sendWhatsApp(type,idOrMode){
+      let message = '';
+      if(type === 'pubg' || type === 'ff'){
+        const item = findItem(type,idOrMode);
+        const gameId = document.getElementById('field_id')?.value?.trim() || '[لم يُدخل العميل المعرف]';
+        const tx = document.getElementById('field_tx')?.value?.trim() || '[لم يُدخل رقم العملية]';
+        const receipt = document.getElementById('field_receipt')?.value?.trim() || '';
+        message =
+`السلام عليكم، أود إتمام طلب شراء:
+
+معرف اللعبة: ${gameId}
+المنتجات:
+- ${item.qty} (${item.title || item.name}) بسعر ${item.priceText}
+المجموع الكلي: ${item.priceText}
+
+تفاصيل التحويل البنكي:
+رقم الحساب: ${BANK_ACCOUNT}
+اسم صاحب الحساب: ${BANK_NAME}
+
+${ receipt ? 'لقد قمت برفع إيصال الدفع باسم: "'+receipt+'".\n' : ''}**الرجاء إرفاق نفس الإيصال يدويًا في رسالة الواتساب هذه لتأكيد الطلب.**`;
+      } else if(type === 'st'){
+        const item = findItem('st',idOrMode);
+        const userid = document.getElementById('field_userid')?.value?.trim() || '[لم يُدخل معرف المستخدم]';
+        const email = document.getElementById('field_email')?.value?.trim() || '[لم يُدخل البريد الإلكتروني]';
+        const pass = document.getElementById('field_pass')?.value?.trim() || '[لم يُدخل كلمة المرور]';
+        const tx = document.getElementById('field_tx')?.value?.trim() || '[لم يُدخل رقم العملية]';
+        const receipt = document.getElementById('field_receipt')?.value?.trim() || '';
+        message =
+`السلام عليكم، أود الاشتراك في ستارلينك:
+
+معرف المستخدم على الموقع: ${userid}
+نوع الاشتراك: ${item.name}
+البريد الإلكتروني: ${email}
+كلمة المرور: ${pass}
+السعر الأصلي: ${item.orig}
+السعر بالدولار: ${item.usd}
+السعر بالجنيه: ${item.egp}
+رقم العملية: ${tx}
+
+${ receipt ? 'لقد قمت برفع إيصال الدفع باسم: "'+receipt+'".\n' : ''}الرجاء إرسال صورة إيصال الدفع في رسالة الواتساب هذه لتأكيد الطلب.`;
+      } else if(type === 'p2p'){
+        const mode = idOrMode;
+        const name = document.getElementById('field_name')?.value?.trim() || '[الاسم غير مُدخل]';
+        const amount = document.getElementById('field_amount')?.value?.trim() || '[المبلغ]';
+        const method = document.getElementById('field_method')?.value?.trim() || '[طريقة الدفع]';
+        const tx = document.getElementById('field_tx')?.value?.trim() || '';
+        message =
+`السلام عليكم،
+أرغب في ${mode === 'buy' ? 'شراء' : 'بيع'} USDT:
+
+الاسم/الحساب: ${name}
+المبلغ: ${amount} USDT
+طريقة الدفع/السعر: ${method}
+${tx ? 'رقم العملية: '+tx + '\n' : ''}
+
+الرجاء التواصل لإنهاء العملية.` ;
+      } else {
+        message = 'مرحباً، أريد الاستفسار.';
+      }
+
+      // open whatsapp
+      const encoded = encodeURIComponent(message);
+      const url = `https://wa.me/${PHONE_NUMBER.replace(/\D/g,'') }?text=${encoded}`;
+      window.open(url,'_blank');
+      closeModal();
+    }
+
+    // close modal on bg click
+    modalBack.addEventListener('click', (e)=>{
+      if(e.target === modalBack) closeModal();
+    });
+
+    // keyboard escape
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
